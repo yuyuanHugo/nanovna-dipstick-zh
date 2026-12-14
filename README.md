@@ -1,3 +1,9 @@
+> **中文界面版（本仓库）**：这是 [HamRadioDude/NanoVNA-DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick) DT-1.16 的汉化改版，只支持 **4 寸 NanoVNA-H4（TARGET=F303）**，用 `make -j8 TARGET=F303` 编译（需要 arm-none-eabi-gcc），产物是 `build/H4.bin`。
+>
+> 主要界面中文，状态栏、单位和缩写保留英文（SWR、MHz、dB、Ω、VF、DFU 等）。中文界面用 Noto Sans CJK SC 的 11 / 13 / 20 / 28 px 四档 2-bit 字表，每档只收该字号用到的字，以省 Flash；帮助页是 GitHub 链接 + 板载二维码。汉化映射在 `tools/dt_zh.py`，字形表由 `tools/dtfont_zh.py` 生成（收哪些字看 `tools/dtchars.py`），二维码由 `tools/dtqr.py` 生成，PC 模拟器在 `tools/sim/`。
+>
+> 刷机步骤、已知限制和中文帮助见帮助仓库：<https://github.com/yuyuanHugo/nanovna-h4-zh-help>（就是机器里那个二维码指向的页面）。其余内容与上游一致。
+
 # Dude Tested and Friends firmware for the NanoVNA-H4
 
 Turn a NanoVNA-H4 into an easy, handheld antenna analyzer: hold it with the
