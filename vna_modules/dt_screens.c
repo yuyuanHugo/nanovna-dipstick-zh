@@ -773,7 +773,7 @@ static void build_about(const dt_model_t *m) {
   dt_rect(18, 44, 60, 60, T->accent);
   dt_text(48, 60, &dt_font_big, T->on_accent, DT_CENTER, "DT");
   dt_text(92, 42, &dt_font_title, T->strong, DT_LEFT, "DipStick");
-  dt_text(92, 73, &dt_font_smallb, T->accent_text, DT_LEFT, "社区制作");    // for everyone who tests, reports and sends code
+  dt_text(92, 73, &dt_font_small, T->accent_text, DT_LEFT, "社区制作");    // for everyone who tests, reports and sends code
   dt_text(92, 87, &dt_font_body, T->text, DT_LEFT, "by Dude Tested and Friends");
   dt_text(92, 104, &dt_font_small, T->muted, DT_LEFT, m->version ? m->version : "");
   int y = 120;
@@ -792,7 +792,7 @@ static void build_about(const dt_model_t *m) {
             "自由开源软件 (GPL)。基于 DiSlord 的 NanoVNA-D，源自 edy555 的 NanoVNA。", 18) + 8;
 #endif
   y += wrap(18, y, DT_W - 36, &dt_font_small, T->muted,
-            "字体：Atkinson Hyperlegible，Braille Institute (SIL OFL)。预设：灵感来自 pcpackrat 的 NanoAnalyzer。", 15) + 10;
+            "字体：Atkinson Hyperlegible（拉丁）、Noto Sans CJK SC（中文），SIL OFL。预设：灵感来自 pcpackrat 的 NanoAnalyzer。", 15) + 10;
   dt_text(DT_W / 2, y, &dt_font_body, T->strong, DT_CENTER, "喜欢 DipStick？扫码表示感谢：");
   y += 22;
   const int scale = 4, side = (dt_qr_coffee.n + 4) * scale, gap = (DT_W - 2 * side) / 3;
@@ -1160,7 +1160,7 @@ static void build_cable(const dt_model_t *m) {
   bool loss_ok = m->cab_flags && !(m->cab_flags & 0x04);
   bool want_hf = true, want_vhf = true;
   if (m->cab_band) {
-    p = cat(b2, "损耗（"); cat(p, m->cab_band);
+    p = cat(b2, "损耗（"); p = cat(p, m->cab_band); cat(p, "）");
     p = dt_fmt_fixed(b1, m->cab_loss_band, 2); cat(p, " dB");
     row(y, rh, dt_strdup(b2), loss_ok ? dt_strdup(b1) : "-", T->accent_text); y += rh;
     if (m->cab_band_hf) want_hf = false; else want_vhf = false;

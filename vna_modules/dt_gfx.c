@@ -4,6 +4,9 @@
  */
 #include <string.h>
 #include "dt_gfx.h"
+#ifdef DT_DEBUG_FONTS
+#include <stdio.h>
+#endif
 #ifdef DT_ZH
 #include "dt_cjk.h"
 #endif
@@ -165,7 +168,7 @@ static const dt_glyph_t *glyph(const dt_font_t *f, uint8_t ch) {
 // drawn at 20/13, which saves the flash an extra table would need.
 static void cjk_for(const dt_font_t *f, const dt_cjk_font_t **out, int *sn, int *sd) {
   *out = NULL; *sn = 1; *sd = 1;
-  if (f == &dt_font_small || f == &dt_font_smallb) { *out = &dt_cjk_13; *sn = 11; *sd = 13; }
+  if (f == &dt_font_small) *out = &dt_cjk_11;
   else if (f == &dt_font_body || f == &dt_font_bodyb) *out = &dt_cjk_13;
   else if (f == &dt_font_big) *out = &dt_cjk_20;
   else if (f == &dt_font_title) *out = &dt_cjk_28;
@@ -341,8 +344,14 @@ static void draw_cjk(int gx, int gy, const dt_cjk_font_t *cf, const dt_cjk_glyph
     for (int x = 0; x < dw; x++) {
       int sx = x * sd / sn;
       int i = sy * w + sx;
-      int a = (d[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-      if (a) blend(gx + x, gy + y, c, a * 5);
+      int a;
+      if (cf->rle) {                      // 4-bit greyscale table
+        int b = d[i >> 1];
+        a = (i & 1) ? (b & 15) : (b >> 4);
+      } else {                            // 2-bit greyscale table
+        a = ((d[i >> 2] >> (6 - 2 * (i & 3))) & 3) * 5;
+      }
+      if (a) blend(gx + x, gy + y, c, a);
     }
   }
 }
@@ -362,6 +371,10 @@ static void draw_text(const dt_prim_t *p) {
       x += g->adv;
     } else {
       const dt_cjk_glyph_t *g = cjk_glyph(cf, cp);
+#ifdef DT_DEBUG_FONTS
+      { int idx = (cf == &dt_cjk_11) ? 0 : (cf == &dt_cjk_13) ? 1 : (cf == &dt_cjk_20) ? 2 : 3;
+        fprintf(stderr, "DTF %d %04x\n", idx, cp); }
+#endif
       if (!g) continue;
       int gx = g->xo * sn / sd, gy = g->yo * sn / sd;
       draw_cjk(x + gx, p->y + gy, cf, g, sn, sd, p->c);

@@ -3,9 +3,10 @@
 #pragma once
 #include <stdint.h>
 
-typedef struct { uint16_t cp; uint32_t off; uint8_t w, h; int8_t xo, yo; uint8_t adv; } dt_cjk_glyph_t;
+typedef struct { uint16_t cp; uint16_t off; uint8_t w, h; int8_t xo, yo; uint8_t adv; } dt_cjk_glyph_t;
 typedef struct { const dt_cjk_glyph_t *g; const uint8_t *bits; uint16_t n; uint8_t height, ascent, rle; } dt_cjk_font_t;
 
-extern const dt_cjk_font_t dt_cjk_13;   // for dt_font_body / dt_font_bodyb (also drawn at 11/13 for dt_font_small)
+extern const dt_cjk_font_t dt_cjk_11;
+extern const dt_cjk_font_t dt_cjk_13;   // for dt_font_body / dt_font_bodyb
 extern const dt_cjk_font_t dt_cjk_20;   // for dt_font_big
 extern const dt_cjk_font_t dt_cjk_28;   // for dt_font_title
