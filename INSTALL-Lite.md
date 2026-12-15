@@ -3,6 +3,11 @@
 This guide is for the **2.8" NanoVNA-H** only. For the 4" H4, see the
 [README](README.md). For the NanoVNA-F V2, see its [own page](NANOVNA_F_V2/README.md).
 
+> **中文精简版**：本仓库的 H 固件是中文精简版 `Lite 0.16-zh`，只有 `make TARGET=F072`
+> 这一种构建（没有 Smith 构建，SD 卡支持也已去掉）。刷机步骤见
+> [刷机说明-H.md](刷机说明-H.md)。下面的英文步骤仍然适用，把文件名换成
+> `NanoVNA-H_Lite-0.16-zh.bin` 即可。
+
 You don't need to have used a command line before. Each step says what you
 should see before you go on. It takes about 15 minutes the first time.
 
@@ -52,7 +57,9 @@ and is the way to go on a Mac or Linux.
 2. Download **one** of the two files:
    - `NanoVNA-H_DipStick-Lite-x.y.bin`: the standard build. Start with this one.
    - `NanoVNA-H_DipStick-Lite-x.y-smith.bin`: adds a Smith chart, but has no SD
-     card or PC link commands.
+     card or PC link commands. (This Chinese fork has no Smith build: its H
+     firmware is the simplified `Lite 0.16-zh` build, see
+     [刷机说明-H.md](刷机说明-H.md).)
 3. **Rename the file to `lite.bin`.** It makes the commands below much easier to
    type. On Windows, if you can't see the `.bin` ending, turn on
    *View → File name extensions* first, so you don't end up with `lite.bin.bin`.

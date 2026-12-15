@@ -11,11 +11,7 @@ ifeq ($(TARGET),)
   TARGET = F072
 endif
 
-# 这个分支只做 4 寸 NanoVNA-H4 (TARGET=F303) 的中文界面；
-# 其他机型（F072 的 2.8 寸 H 等）没有中文字形表，请用上游仓库。
-ifneq ($(TARGET),F303)
-$(error 这个分支只支持 TARGET=F303（NanoVNA-H4 中文版）)
-endif
+# 中文字形表：F303(H4) 和 F072(H) 各用自己的表；F072 的 H 是精简中文版
 #TARGET=F303
 
 # Compiler options here.
@@ -178,6 +174,8 @@ CSRC = $(STARTUPSRC) \
        vna_modules/dt_gfx.c vna_modules/dt_fonts.c vna_modules/dt_screens.c
 ifeq ($(TARGET),F303)
 CSRC += vna_modules/dt_cjk_fonts.c
+else
+CSRC += vna_modules/dtl_cjk_fonts.c
 endif
 
 # C++ sources that can be compiled in ARM or THUMB mode depending on the global
@@ -269,10 +267,8 @@ ifeq ($(TARGET),F303)
 else
  UDEFS = -DARM_MATH_CM0 -DVERSION=\"$(VERSION)\" 
 endif
-# DipStick Lite with a Smith chart and no SD card support: make TARGET=F072 SMITH=1
-ifeq ($(SMITH),1)
- UDEFS+= -DDT_LITE_SMITH
-endif
+# DipStick Lite (the H) has no SD card support any more: the flash it frees holds
+# the Chinese glyph tables.
 #Enable if use RTC and need auto select source LSE or LSI
 UDEFS+= -DVNA_AUTO_SELECT_RTC_SOURCE
 # DipStick debug build (crash screen + dtlog): make TARGET=F303 DT_DEBUG=1

@@ -14,4 +14,3 @@ run() {   # name, extra gcc args...
 }
 run chprintf
 python3 tools/check_argf.py
-python3 tools/check_argf.py SMITH=1

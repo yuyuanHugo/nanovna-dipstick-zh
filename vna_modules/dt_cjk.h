@@ -10,3 +10,5 @@ extern const dt_cjk_font_t dt_cjk_11;
 extern const dt_cjk_font_t dt_cjk_13;   // for dt_font_body / dt_font_bodyb
 extern const dt_cjk_font_t dt_cjk_20;   // for dt_font_big
 extern const dt_cjk_font_t dt_cjk_28;   // for dt_font_title
+extern const dt_cjk_font_t dt_cjk_l11;  // DipStick Lite (F072): dt_font_smallb
+extern const dt_cjk_font_t dt_cjk_l20;  // DipStick Lite (F072): dt_font_big

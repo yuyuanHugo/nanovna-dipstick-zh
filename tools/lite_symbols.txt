@@ -23,8 +23,9 @@
 +l_render
 +l_text
 +dt_analyze
-+dt_cable_analyze
-+dt_coaxtest_z0
++l_cjk_for
++dt_cjk_l11
++dt_cjk_l20
 +cal_done
 +caldata_save
 +caldata_verify
@@ -33,3 +34,6 @@
 -draw_menu
 -plot_into_index
 -draw_cell
+
+# SD card support is left out of Lite: its flash holds the Chinese glyph tables
+-f_open
