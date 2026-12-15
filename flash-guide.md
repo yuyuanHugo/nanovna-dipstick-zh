@@ -25,6 +25,24 @@ Chinese: [刷机说明.md](刷机说明.md)
 > the factory calibration. Back up first. STM32CubeProgrammer is not recommended for the backup
 > (some H4 chips report only 64/128 KB and it will not read the full image).
 
+
+## About "128 KB" H4 units
+
+The H4 chip comes in 128 KB and 256 KB versions (same silicon; ST only guarantees the
+first 128 KB on the cheaper one). **No different firmware is needed**: every H4 build
+(stock NanoVNA-D, DipStick, this Chinese build) uses the full 256 KB layout, so flash the
+same 182,464-byte file; these units normally work.
+
+- Use **dfu-util** only: STM32CubeProgrammer shows NVM size 64/128 KB, refuses the file
+  ("Operation exceeds memory limits") and may not back up the full image. Back up the full
+  256 KB (`-s 0x08000000:262144 -U h4-backup.bin`) and flash with dfu-util; it reads and
+  writes these units fine.
+- Known risk (upstream issue #34): one 128 KB unit lost its calibrations after power-off.
+  This firmware verifies every save and shows a warning on the Calibrated screen when a
+  save did not stick. **Back up before flashing.**
+- If it is actually the 2.8" NanoVNA-H with a jog button (F072, also 128 KB), that is a
+  different model: do not flash this H4 firmware.
+
 ## 2. Flash the Chinese firmware
 
 1. Put the H4 into DFU mode again
